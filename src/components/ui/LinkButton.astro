@@ -1,0 +1,21 @@
+---
+// src/components/ui/LinkButton.astro
+interface Props {
+  href: string
+  title?: string
+  ariaLabel?: string
+}
+
+const { href, title, ariaLabel } = Astro.props
+---
+
+<a
+  href={href}
+  aria-label={ariaLabel}
+  class="group inline-flex max-w-fit items-center justify-center gap-2 rounded-xl border border-gray-600 bg-gray-800 px-3 py-2 text-base text-white transition hover:border-gray-900 hover:bg-gray-800 hover:text-white focus:outline-none focus-visible:outline-none focus-visible:ring focus-visible:ring-brand-500 focus-visible:ring-offset-2 active:bg-black dark:focus-visible:ring-offset-gray-950"
+  title={title}
+  rel="noopener noreferrer"
+  target="_blank"
+>
+  <slot />
+</a>

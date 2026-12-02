@@ -1,174 +1,242 @@
 <a id="top"></a>
-<h1 align="center"><img src="./public/assets/favicons/android-icon-144x144.png" width="30"> Portafolio de José Rafael</h1>  
+
+<h1 align="center"><img src="./public/favicon.svg" width="32" alt="Logo JR"> Portafolio de José Rafael</h1>
+
 <p align="center">
-  <a href="#">
-    <img src="https://img.shields.io/badge/made%20with-love-E760A4.svg" alt="Hecho con amor">
+  <a href="https://jose-rafael.pages.dev">
+    <img src="https://img.shields.io/badge/live-jose--rafael.pages.dev-6c63ff?style=flat-square" alt="Sitio en vivo">
   </a>
-  <a href="https://opensource.org/licenses/MIT" target="_blank">
-    <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="Licencia">
+  <img src="https://img.shields.io/badge/Astro-7-FF5D01?logo=astro&logoColor=white&style=flat-square" alt="Astro 7">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white&style=flat-square" alt="Tailwind CSS 4">
+  <img src="https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white&style=flat-square" alt="TypeScript 6">
+  <img src="https://img.shields.io/badge/Bun-1.4-000000?logo=bun&logoColor=white&style=flat-square" alt="Bun 1.4">
+  <img src="https://img.shields.io/badge/Cloudflare_Pages-deployed-F38020?logo=cloudflare&logoColor=white&style=flat-square" alt="Desplegado en Cloudflare Pages">
+  <a href="https://opensource.org/licenses/MIT">
+    <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="Licencia MIT">
   </a>
 </p>
 
 <div align="center">
-    <a href="#-acerca-del-proyecto" target="_blank">
-        Acerca Del Proyecto
-    </a>
+    <a href="#-acerca-del-proyecto">Acerca del proyecto</a>
     <span>&nbsp;✦&nbsp;</span>
-    <a href="#-vista-previa" target="_blank">
-        Vista Previa
-    </a>
+    <a href="#-vista-previa">Vista previa</a>
     <span>&nbsp;✦&nbsp;</span>
-    <a href="#-características" target="_blank">
-        Características
-    </a>
+    <a href="#-características">Características</a>
     <span>&nbsp;✦&nbsp;</span>
-    <a href="#-tecnologías" target="_blank">
-        Tecnologías
-    </a>
+    <a href="#-stack-tecnológico">Stack tecnológico</a>
     <span>&nbsp;✦&nbsp;</span>
-    <a href="#-cómo-empezar" target="_blank">
-        Cómo Empezar
-    </a>
+    <a href="#-primeros-pasos">Primeros pasos</a>
     <span>&nbsp;✦&nbsp;</span>
-    <a href="#-comandos" target="_blank">
-        Comandos
-    </a>
+    <a href="#-comandos">Comandos</a>
     <span>&nbsp;✦&nbsp;</span>
-    <a href="#-contribuciones" target="_blank">
-        Contribuciones
-    </a>
+    <a href="#-despliegue">Despliegue</a>
     <span>&nbsp;✦&nbsp;</span>
-    <a href="#-licencia" target="_blank">
-        Licencia
-    </a>
-    <span>&nbsp;✦&nbsp;</span>
-    <a href="#-Soporte" target="_blank">
-        Soporte
-    </a>
+    <a href="#-licencia">Licencia</a>
 </div>
 <br>
 
->Si quieres leer este readme en **inglés**:
->- [**README en Inglés**](https://github.com/joserafael0160/Jose-Rafael-portfolio/blob/main/README.md)
+> Lee este README en **inglés**: [**README.md**](./README.md)
 
-## 📜 Acerca Del Proyecto
-Mi portafolio personal, un sitio web donde se exhiben mis habilidades y logros como desarrollador web. Aquí también encontrarás una variedad de proyectos que he creado. Mi portafolio está optimizado para todos los dispositivos, asegurando una experiencia de usuario fluida tanto en computadoras como en móviles. 💜
+## 📜 Acerca del proyecto
 
-<p align="right">(<a href="#top" >Volver al inicio 🔝</a>)</p>
+Mi portafolio personal: un sitio rápido y accesible donde presento mi experiencia, proyectos y stack técnico como **Full-Stack Developer**, **programador competitivo** y **estudiante de Ciencias de la Computación** en MATCOM, Universidad de La Habana.
+
+El contenido refleja mi CV y el README de perfil, con especial atención a los proyectos que estoy construyendo: **NexusTrace**, **Instinct of the Lamb**, **S-MIPS**, **Il Gusto Giusto**, **Anime Maze** y una selección de proyectos de práctica más pequeños.
+
+<p align="right">(<a href="#top">Volver al inicio 🔝</a>)</p>
 
 ## 👀 Vista previa
-<h4>In a PC (1920x1080)</h4>
-<img src="./src/assets/images/webp/portfolio-PC.webp" alt="Captura de pantalla del proyecto con una resolucion de 1920x1080">
 
+<h4>Escritorio (1920×1080)</h4>
+<img src="./src/assets/images/webp/portfolio-PC.webp" alt="Portafolio en escritorio a 1920×1080">
 
-<h4>En un iPhone SE (375x667)</h4>
-<img src="./src/assets/images/webp/portfolio-iPhone-SE.webp" alt="Captura de pantalla del proyecto con una resolucion de 375x667" width="200">
+<h4>Móvil (375×667)</h4>
+<img src="./src/assets/images/webp/portfolio-iPhone-SE.webp" alt="Portafolio en iPhone SE a 375×667" width="200">
 
 <p align="right">(<a href="#top">Volver al inicio 🔝</a>)</p>
-
 
 ## 💬 Características
-- **Soporte de Favicon**: Se ha añadido soporte para una amplia gama de tamaños de favicon, asegurando que el icono del sitio se muestre correctamente en todos los dispositivos y plataformas.
-- **Etiquetas de Open Graph y Twitter**: Se han incluido etiquetas meta de Open Graph y Twitter, que optimizan la vista previa del sitio web en plataformas sociales como Facebook y Twitter.
-- **Compatibilidad con Múltiples Navegadores**:  La página web utiliza la etiqueta meta `X-UA-Compatible`, que ayuda a garantizar la compatibilidad con múltiples navegadores, especialmente con versiones antiguas de Internet Explorer.
-- **Cambio de tema**: La página web permite a los usuarios cambiar entre los temas claro y oscuro, mejorando la experiencia del usuario.
+
+- **Astro 7 estático**: cero JavaScript por defecto; solo los scripts mínimos para el menú de tema y la navegación con scroll-spy.
+- **Tailwind CSS 4 (CSS-first)**: tokens de diseño declarados con `@theme` en `src/styles/global.css`; sin el antiguo `tailwind.config.js`.
+- **TypeScript 6 estricto**: componentes, datos y configuración tipados.
+- **Contenido alineado con el CV**: experiencia, educación, perfiles de programación competitiva, proyectos destacados y habilidades en archivos versionados.
+- **SEO listo**: URL canónica, Open Graph y Twitter/X con imagen 1200×630, JSON-LD `Person`, sitemap y `robots.txt`.
+- **Metadatos PWA**: favicon SVG, `site.webmanifest`, iconos de 192/512 px y colores de tema claro/oscuro.
+- **Cambio de tema accesible**: modos claro, oscuro y sistema, persistido en `localStorage`, sin parpadeo del tema incorrecto y con menú navegable por teclado.
+- **Navegación del lado del cliente**: `ClientRouter` de Astro para transiciones suaves.
+- **Accesibilidad**: enlace para saltar al contenido, anillos de foco visibles, `aria-current` en la sección activa, soporte de `prefers-reduced-motion` y landmarks semánticos.
+- **Rendimiento**: optimización de imágenes de Astro, carga eager/lazy según la posición, fuentes variables autoalojadas y caché inmutable para assets con hash.
+- **Cloudflare Pages**: cabeceras de seguridad (CSP, HSTS, `nosniff`, protección de frames), reglas de caché y redirecciones del CV en `public/_headers` y `public/_redirects`.
 
 <p align="right">(<a href="#top">Volver al inicio 🔝</a>)</p>
 
-  
-## 🧰 Tecnologías
-- [**Astro**](https://astro.build/) - Es un generador de sitios estáticos moderno y rápido. Te permite escribir HTML moderno y renderizarlo a HTML estático en tiempo de compilación.
-- [**TypeScript**](https://www.typescriptlang.org/) - Es un superconjunto de JavaScript que añade tipado estático y otros recursos a la lengua. Te ayuda a escribir código más seguro y comprensible.
-- [**Tailwind CSS**](https://tailwindcss.com/) - Es un marco de CSS de utilidad primero que te permite construir diseños personalizados rápidamente.
-- [**ESLint**](https://eslint.org/) - Es una herramienta de código abierto que te ayuda a encontrar y solucionar problemas con tu código JavaScript.
+## 🧰 Stack tecnológico
+
+| Capa             | Tecnología                                                                     |
+| ---------------- | ------------------------------------------------------------------------------ |
+| Framework        | [Astro 7](https://astro.build) (salida estática)                               |
+| Estilos          | [Tailwind CSS 4](https://tailwindcss.com) + `@tailwindcss/vite`                |
+| Lenguaje         | [TypeScript 6](https://www.typescriptlang.org) (estricto)                      |
+| Runtime / gestor | [Bun 1.4](https://bun.sh)                                                      |
+| Fuentes          | [Inter Variable](https://fontsource.org/fonts/inter) + JetBrains Mono Variable |
+| Linting          | ESLint 10, `typescript-eslint`, `eslint-plugin-astro`                          |
+| Formateo         | Prettier 3 + `prettier-plugin-astro`                                           |
+| SEO              | `@astrojs/sitemap`, Open Graph, Twitter/X, JSON-LD                             |
+| Despliegue       | [Cloudflare Pages](https://pages.cloudflare.com) + Wrangler                    |
+| Lockfile         | `bun.lock`                                                                     |
 
 <p align="right">(<a href="#top">Volver al inicio 🔝</a>)</p>
 
+## 🚀 Primeros pasos
 
-## 🚀 Cómo Empezar
-1. **Haz un Fork** o clona este repositorio
+### Requisitos
+
+- **Node.js** `>= 22.23.4` (requerido por Astro 7)
+- **Bun** `>= 1.4.5` (runtime y gestor de paquetes recomendado)
 
 ```bash
-git clone git@github.com:joserafael0160/Jose-Rafael-portfolio.git
+node --version
+bun --version
 ```
 
-2. Instala las dependencias:
+### Instalar y ejecutar
 
-- Usé [**bun**](https://bun.sh) para instalar y gestionar las dependencias.
-  
 ```bash
-## Instala bun para MacOS, WSL & Linux:
-curl -fsSL https://bun.sh/install | bash
-
-# Instala bun para Windows:
-powershell -c "iwr bun.sh/install.ps1|iex"
-
-# Instala con bun:
+git clone https://github.com/joserafael0160/Jose-Rafael-portfolio.git
+cd Jose-Rafael-portfolio
 bun install
-```
-
-- o puedes usar [**pnpm**](https://pnpm.io):
-
-```bash
-# Instala pnpm globalmente si no lo tienes:
-npm install -g pnpm
-
-# Instala las dependencias:
-pnpm install
-```
-
-3. Ejecuta el servidor de desarrollo:
-
-```bash
-# Ejecuta con bun:
 bun run dev
-
-# Ejecuta con pnpm:
-pnpm run dev
 ```
+
+El servidor de desarrollo arranca en <http://localhost:4321>.
+
+El proyecto usa el lockfile de Bun. Si prefieres npm, puedes ejecutar `npm install`, pero `bun install` es la ruta soportada.
 
 <p align="right">(<a href="#top">Volver al inicio 🔝</a>)</p>
-
 
 ## 🧞 Comandos
-|      | Comando   | Acción                                                       |
-| :--- | :-------- | :----------------------------------------------------------- |
-| ⚙️    | `dev`     | Inicia el servidor de desarrollo local.                      |
-| ⚙️    | `build`   | Construye tu sitio de producción en `./dist/`.               |
-| ⚙️    | `preview` | Previsualiza tu construcción localmente, antes de desplegar. |                   |
+
+Todos los comandos se ejecutan desde la raíz del proyecto:
+
+| Comando                | Acción                                                 |
+| ---------------------- | ------------------------------------------------------ |
+| `bun run dev`          | Inicia el servidor de desarrollo en `localhost:4321`   |
+| `bun run build`        | Valida iconos, verifica tipos y construye en `./dist/` |
+| `bun run preview`      | Previsualiza la build de producción localmente         |
+| `bun run check`        | Valida iconos y ejecuta `astro check`                  |
+| `bun run check:icons`  | Verifica el contrato de los componentes de iconos      |
+| `bun run lint`         | Analiza el proyecto con ESLint                         |
+| `bun run lint:fix`     | Analiza y corrige automáticamente                      |
+| `bun run format`       | Formatea con Prettier                                  |
+| `bun run format:check` | Comprueba el formato sin escribir                      |
+| `bun run deploy`       | Construye y despliega en Cloudflare Pages con Wrangler |
+| `bun run clean`        | Elimina `dist/` y `.astro/`                            |
+
+<p align="right">(<a href="#top">Volver al inicio 🔝</a>)</p>
+
+## 📁 Estructura del proyecto
+
+```text
+.
+├── public/                  # Archivos estáticos copiados tal cual
+│   ├── assets/              # CV, favicons, imagen OG
+│   ├── .well-known/         # security.txt
+│   ├── _headers             # Cabeceras de seguridad/caché de Cloudflare Pages
+│   ├── _redirects           # Redirecciones de Cloudflare Pages
+│   ├── favicon.svg
+│   ├── robots.txt
+│   └── site.webmanifest
+├── scripts/
+│   └── check-icons.mjs      # Valida el contrato de los componentes de iconos
+├── src/
+│   ├── assets/images/       # Capturas de proyectos y retrato
+│   ├── components/
+│   │   ├── icons/           # Componentes Astro de iconos SVG
+│   │   ├── layout/          # Header, Footer y ThemeToggle
+│   │   ├── sections/        # Hero, Experience, Projects y Skills
+│   │   └── ui/              # Badge, LinkButton, SectionContainer, SocialPill
+│   ├── data/
+│   │   ├── cv.ts            # Experiencia, educación y perfiles competitivos
+│   │   ├── projects.ts      # Proyectos y iconos de tecnologías
+│   │   ├── site.ts          # Metadatos y redes sociales
+│   │   └── skills.ts        # Grupos de habilidades e iconos
+│   ├── layouts/Layout.astro # SEO, JSON-LD, PWA y arranque del tema
+│   ├── pages/index.astro    # Composición de la página única
+│   └── styles/global.css    # Tema de Tailwind 4, fuentes y estilos base
+├── astro.config.mjs
+├── eslint.config.js
+├── .prettierrc.json
+└── package.json
+```
+
+<p align="right">(<a href="#top">Volver al inicio 🔝</a>)</p>
+
+## ☁️ Despliegue
+
+El sitio está desplegado en **Cloudflare Pages** en <https://jose-rafael.pages.dev>.
+
+### Cloudflare Pages (integración con Git)
+
+| Ajuste            | Valor                                      |
+| ----------------- | ------------------------------------------ |
+| Framework         | Astro                                      |
+| Comando de build  | `bun run build`                            |
+| Directorio salida | `dist`                                     |
+| Versión de Node   | `24` (o `22.23.4`) mediante `NODE_VERSION` |
+| Versión de Bun    | `1.4.5` (opcional, `BUN_VERSION`)          |
+
+Cada push a la rama de producción dispara una nueva build. `public/_headers` y `public/_redirects` se copian a `dist/` y Cloudflare Pages los aplica automáticamente.
+
+### Despliegue manual
+
+```bash
+bunx wrangler login   # una sola vez
+bun run deploy
+```
+
+El script `deploy` ejecuta:
+
+```bash
+bun run build
+bunx wrangler pages deploy dist --project-name jose-rafael
+```
+
+<p align="right">(<a href="#top">Volver al inicio 🔝</a>)</p>
+
+## ✍️ Mantenimiento del contenido
+
+- **Metadatos y redes sociales**: `src/data/site.ts`
+- **Experiencia, educación y perfiles competitivos**: `src/data/cv.ts`
+- **Proyectos destacados y secundarios**: `src/data/projects.ts`
+- **Habilidades**: `src/data/skills.ts`
+- **Componentes de iconos**: `src/components/icons/` (ejecuta `bun run check:icons` al añadir uno)
+- **Accesibilidad de iconos**: los iconos son decorativos por defecto; pasa `aria-hidden={false}` con `role="img"` y `aria-label` si un icono tiene significado por sí solo
+- **SEO / PWA**: `src/layouts/Layout.astro` y `public/site.webmanifest`
+- **PDF del CV**: `public/assets/CV/CV-Jose_Rafael-en.pdf`
+
+Mantén estos archivos sincronizados con el CV y el README de perfil cuando cambie cualquiera de ellos.
 
 <p align="right">(<a href="#top">Volver al inicio 🔝</a>)</p>
 
 ## 🤝 Contribuciones
 
-¡Las contribuciones son siempre bienvenidas! Ya sea que estés informando errores, solicitando nuevas funciones o mejorando las funcionalidades existentes, tu ayuda es **muy apreciada**.
+Este es un portafolio personal, así que las solicitudes de funcionalidades no son el foco principal. Los reportes de errores, problemas de accesibilidad y sugerencias son bienvenidos:
 
-Si tienes alguna sugerencia que podría mejorar el proyecto, por favor haz un [_fork_](https://github.com/joserafael0160/Jose-Rafael-portfolio/fork) del repositorio y crea una [_pull request_](https://github.com/joserafael0160/Jose-Rafael-portfolio/pulls). También puedes simplemente abrir un [_issue_](https://github.com/joserafael0160/Jose-Rafael-portfolio/issues) con la etiqueta "enhancement".
-
-Aquí tienes una guía rápida:
-
-1. Haz un [_fork_](https://github.com/joserafael0160/Jose-Rafael-portfolio/fork) del Proyecto
-2. Clona tu [_fork_](https://github.com/joserafael0160/Jose-Rafael-portfolio/fork) (`git clone <URL del fork>`)
-3. Añade el repositorio original como remoto (`git remote add upstream <URL del repositorio original>`)
-4. Crea tu Rama de Funcionalidad (`git switch -c feature/CaracteristicaNueva`)
-5. Realiza tus Cambios (`git commit -m 'Add: alguna CaracterísticaNueva'`)
-6. Haz Push a la Rama (`git push origin feature/CaracteristicaNueva`)
-7. Abre una [_pull request_](https://github.com/joserafael0160/Jose-Rafael-portfolio/pulls)
+1. Abre un issue describiendo el problema.
+2. Haz un fork del repositorio y crea una rama.
+3. Envía un pull request con un cambio acotado.
 
 <p align="right">(<a href="#top">Volver al inicio 🔝</a>)</p>
 
-## 🔑 Licencia
-[MIT](https://github.com/joserafael0160/Jose-Rafael-portfolio/blob/main/LICENSE)
+## 📄 Licencia
+
+Distribuido bajo la **licencia MIT**. Consulta [`LICENSE`](./LICENSE) para más detalles.
 
 <p align="right">(<a href="#top">Volver al inicio 🔝</a>)</p>
 
-## 🙏 Soporte
-No olvides dejar una estrella ⭐️
+## 💜 Apoyo
+
+Si este proyecto te resultó útil o inspirador, considera darle una ⭐ en GitHub. También puedes escribirme a [joserafaelperezrivero113@gmail.com](mailto:joserafaelperezrivero113@gmail.com) o conectar conmigo en [LinkedIn](https://www.linkedin.com/in/joserafael016/).
 
 <p align="right">(<a href="#top">Volver al inicio 🔝</a>)</p>
-
-<br>
-<hr>
-<p align="center">✌️</p>
-<p align="center">
-<sub><sup>Un proyecto creado por <a href="https://github.com/joserafael0160">@joserafael0160</a></sup></sub>

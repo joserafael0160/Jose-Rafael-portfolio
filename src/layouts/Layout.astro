@@ -1,179 +1,157 @@
 ---
+// src/layouts/Layout.astro
+import '@styles/global.css'
+import Header from '@components/layout/Header.astro'
+import Footer from '@components/layout/Footer.astro'
+import { ClientRouter } from 'astro:transitions'
+import { SITE, SOCIALS } from '@data/site'
 
-import Header from "../components/Header.astro"
-import Footer from "../components/Footer.astro"
-import { ViewTransitions } from "astro:transitions"
 interface Props {
-	title: string;
-	description: string;
+  title: string
+  description: string
 }
 
-const { description, title } = Astro.props
+const { title, description } = Astro.props
+const siteUrl = Astro.site ?? new URL(SITE.url)
+const canonicalURL = new URL(Astro.url.pathname, siteUrl)
+const ogImage = new URL(SITE.ogImage, siteUrl)
 ---
 
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		
-		<title>{title}</title>
-		<meta name="description" content={description} />
-		<meta name="keywords" content="porfolio, portafolio, porfolio, Portfolio, Jose Rafael, jose rafael, José Rafael, joserafael, web developer, Web Developer, web development, programmer, Web programmer" />
-	  <meta name="author" content="José Rafael" />
-	
-		<meta name="robots" content="index, follow" />
-		<link rel="canonical" href="https://jose-rafael.pages.dev" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="generator" content={Astro.generator} />
 
-		<link rel="apple-touch-icon" sizes="57x57" href="/assets/favicons/apple-icon-57x57.png">
-    <link rel="apple-touch-icon" sizes="60x60" href="/assets/favicons/apple-icon-60x60.png">
-    <link rel="apple-touch-icon" sizes="72x72" href="/assets/favicons/apple-icon-72x72.png">
-    <link rel="apple-touch-icon" sizes="76x76" href="/assets/favicons/apple-icon-76x76.png">
-    <link rel="apple-touch-icon" sizes="114x114" href="/assets/favicons/apple-icon-114x114.png">
-    <link rel="apple-touch-icon" sizes="120x120" href="/assets/favicons/apple-icon-120x120.png">
-    <link rel="apple-touch-icon" sizes="144x144" href="/assets/favicons/apple-icon-144x144.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="/assets/favicons/apple-icon-152x152.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicons/apple-icon-180x180.png">
-    <link rel="icon" type="image/png" sizes="192x192"  href="/assets/favicons/android-icon-192x192.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicons/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicons/favicon-96x96.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicons/favicon-16x16.png">
-    <link rel="manifest" href="/assets/favicons/manifest.json">
-    <meta name="msapplication-TileColor" content="#ffffff">
-    <meta name="msapplication-TileImage" content="/assets/favicons/ms-icon-144x144.png">
-    <meta name="theme-color" content="#ffffff">
-  
-  <!-- Open Graph / Facebook tags-->
-    <meta name="og:title" content={title}>
-    <meta name="og:description"
-    content={description}>
-    <meta property="og:image" content="/assets/projects/jose-rafael.webp">
-    <meta property="og:url" content="https://jose-rafael.pages.dev/">
-    <meta property="og:site_name" content={title}>
-    <meta property="og:locale" content="en_US">
-    <meta property="og:type" content="portfolio">
-  <!-- Twitter tags -->
-    <meta name="twitter:title" content={title}>
-    <meta name="twitter:description"
-    content={description}>
-    <meta name="twitter:image" content="/assets/projects/jose-rafael.webp">
-    <meta name="twitter:site" content="https://jose-rafael.pages.dev/">
-    <meta name="twitter:creator" content="@jose_rafael016">
+    <!-- Theme before first paint (no FOUC) -->
+    <script is:inline>
+      ;(() => {
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
 
-    <ViewTransitions />
-	</head>
-	<body class="relative text-black dark:text-white">
+        try {
+          const stored = localStorage.getItem('theme')
+          const preference = stored === 'light' || stored === 'dark' ? stored : 'system'
+          const isDark = preference === 'dark' || (preference === 'system' && prefersDark)
+
+          document.documentElement.classList.toggle('dark', isDark)
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light'
+        } catch {
+          // Storage can be blocked in private browsing; fall back to the media query.
+          document.documentElement.classList.toggle('dark', prefersDark)
+          document.documentElement.style.colorScheme = prefersDark ? 'dark' : 'light'
+        }
+      })()
+    </script>
+
+    <!-- SEO -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.name} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+
+    <!-- Color scheme -->
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content={SITE.shortName} />
+
+    <!-- Favicons & PWA -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicons/favicon-16x16.png" />
+    <link rel="icon" href="/assets/favicons/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicons/apple-icon-180x180.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={SITE.ogImageAlt} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:site_name" content={`${SITE.shortName} — Full-Stack Developer`} />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={SITE.ogImageAlt} />
+    <meta name="twitter:creator" content="@jose_rafael016" />
+
+    <!-- JSON-LD: Person -->
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: SITE.name,
+        alternateName: SITE.shortName,
+        url: SITE.url,
+        image: ogImage.href,
+        jobTitle: 'Full-Stack Developer',
+        description,
+        email: SITE.email,
+        telephone: SITE.phoneHref,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Havana',
+          addressCountry: 'CU'
+        },
+        affiliation: {
+          '@type': 'CollegeOrUniversity',
+          name: 'University of Havana — Faculty of Mathematics and Computing (MATCOM)'
+        },
+        sameAs: [SOCIALS.github, SOCIALS.linkedin, SOCIALS.telegram, SOCIALS.x],
+        knowsAbout: [
+          'TypeScript',
+          'JavaScript',
+          'React',
+          'Astro',
+          'Tailwind CSS',
+          'PostgreSQL',
+          'Python',
+          'C#',
+          'Blazor',
+          'Bun',
+          'Hono',
+          'Drizzle ORM',
+          'Competitive Programming',
+          'Compilers',
+          'Computer Architecture'
+        ],
+        knowsLanguage: ['es', 'en']
+      })}
+    />
+
+    <!-- Astro client-side router (replaces the deprecated ViewTransitions component) -->
+    <ClientRouter />
+  </head>
+  <body class="relative min-h-screen bg-gray-50 text-black dark:bg-gray-950 dark:text-white">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <!-- Background gradient -->
     <div
-      class="absolute top-0 bottom-0 z-[-2] min-h-screen w-full bg-gray-50 dark:bg-gray-950
+      class="pointer-events-none absolute inset-0 z-[-2] min-h-screen w-full bg-gray-50
       bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(217,216,255,0.5),rgba(255,255,255,0.9))]
+      dark:bg-gray-950
       dark:bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"
     >
     </div>
+
     <Header />
-    <slot />
+    <main id="main-content">
+      <slot />
+    </main>
     <Footer />
-    <style is:global>
-      :root {
-        color-scheme: light dark;
-      }
-
-      html {
-        font-family: "Onest Variable", system-ui, sans-serif;
-        scroll-behavior: smooth;
-      }
-
-      body {
-        color: rgba(17, 17, 17, 0.9);
-        display: flex;
-        flex-direction: column;
-        min-height: 100vh;
-        overscroll-behavior: none;
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-      }
-
-      @media (prefers-color-scheme: dark) {
-        body {
-          color: rgba(255, 255, 255, 0.9);
-        }
-      }
-
-      #header-nav {
-        animation: blur linear both 0.5s;
-        animation-timeline: scroll();
-        animation-range: 0 500px;
-      }
-
-      @keyframes blur {
-        to {
-          backdrop-filter: blur(20px);
-          border-width: 1px;
-          border-color: rgba(0, 0, 0);
-          padding: 0.25rem 0.75rem;
-          display: flex;
-          flex-direction: row;
-          align-items: center;
-          background-color: rgb(229, 229, 229);
-          border-radius: 9999px;
-        }
-      }
-
-      @media (prefers-color-scheme: dark) {
-        @keyframes blur {
-          from {
-            border: 0px;
-          }
-          to {
-            box-shadow:
-              0px 5px 50px -5px rgba(0, 0, 0, 0.1),
-              0px 0px 0 1px rgba(0, 0, 0, 0.3);
-            background: rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(20px);
-            border-width: 1px;
-            border-color: rgba(0, 0, 0);
-            padding-left: 0.75rem;
-            padding-right: 0.75rem;
-            padding-top: 0.25rem;
-            padding-bottom: 0.25rem;
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            background-color: rgba(0, 0, 0, 0.3);
-            border-radius: 9999px;
-          }
-        }
-      }
-    </style>
   </body>
-</html> 
-
-<style is:global>
-	:root {
-		color-scheme: light dark;
-	}
-
-	html {
-		font-family:  system-ui, sans-serif;
-		scroll-behavior: smooth;
-	}
-
-	body {
-		background: #050505;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		min-height: 100vh;
-		color: white;
-	}
-	@media (prefers-reduced-motion: reduce) {
-		html {
-			scroll-behavior: auto;
-		}
-	}
-</style>
-
+</html>

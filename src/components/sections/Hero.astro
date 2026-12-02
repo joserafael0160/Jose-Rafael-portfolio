@@ -1,0 +1,83 @@
+---
+// src/components/sections/Hero.astro
+import Badge from '@components/ui/Badge.astro'
+import SocialPill from '@components/ui/SocialPill.astro'
+import LinkedInIcon from '@components/icons/LinkedInIcon.astro'
+import MailIcon from '@components/icons/MailIcon.astro'
+import GitHubIcon from '@components/icons/GitHubIcon.astro'
+import CVIcon from '@components/icons/CVIcon.astro'
+import { Image } from 'astro:assets'
+import JRIMG from '@assets/images/webp/JR.webp'
+import { SITE, SOCIALS } from '@data/site'
+---
+
+<div class="max-w-xl">
+  <div class="flex gap-4 mb-4">
+    <Image
+      src={JRIMG}
+      class="object-cover rounded-full shadow-lg size-16"
+      alt="Portrait of José Rafael Pérez Rivero"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <a
+      href={SOCIALS.linkedin}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="flex items-center transition md:justify-center hover:scale-105"
+      aria-label="LinkedIn profile of José Rafael"
+    >
+      <Badge>Available for work</Badge>
+    </a>
+  </div>
+
+  <h1 class="text-4xl font-bold tracking-tight text-gray-800 sm:text-5xl dark:text-white">
+    Hey, I'm {SITE.shortName}
+  </h1>
+
+  <p class="mt-6 text-xl text-gray-800 [&>strong]:font-semibold dark:text-gray-100">
+    <strong class="text-brand-600 dark:text-brand-400">Full-Stack Developer</strong>
+    <span class="opacity-85">from {SITE.location} 🇨🇺</span>. I build software end to end:
+    <strong class="text-brand-600 dark:text-brand-400">TypeScript / React / PostgreSQL</strong> platforms,
+    <strong class="text-brand-600 dark:text-brand-400">Python</strong> compilers and interpreters,
+    <strong class="text-brand-600 dark:text-brand-400">C# / Blazor</strong> apps, and low-level
+    <strong class="text-brand-600 dark:text-brand-400">S-MIPS</strong> processor designs. Currently a <strong
+      >2nd-year Computer Science student</strong
+    > and
+    <strong>Programming Teaching Assistant</strong> at MATCOM, University of Havana.
+    <strong class="text-brand-600 dark:text-brand-400">3× Bronze Medalist</strong> in municipal, provincial and regional competitive
+    programming.
+  </p>
+
+  <nav class="flex flex-wrap gap-4 mt-8" aria-label="Social links">
+    <SocialPill
+      href={`mailto:${SITE.email}`}
+      title="Contact José Rafael by email"
+      aria-label="Send email to José Rafael"
+    >
+      <MailIcon class="size-4 md:size-6" />
+      Contact me
+    </SocialPill>
+
+    <SocialPill href={SOCIALS.linkedin} title="LinkedIn of José Rafael" aria-label="LinkedIn profile">
+      <LinkedInIcon class="size-4 md:size-6" />
+      LinkedIn
+    </SocialPill>
+
+    <SocialPill href={SOCIALS.github} title="GitHub of José Rafael" aria-label="GitHub profile">
+      <GitHubIcon class="size-4 md:size-6" />
+      GitHub
+    </SocialPill>
+
+    <SocialPill
+      href={SITE.cv}
+      type="application/pdf"
+      download="CV-Jose_Rafael-en.pdf"
+      title="Download the CV of José Rafael"
+      aria-label="Download CV"
+    >
+      <CVIcon class="size-4 md:size-6" />
+      Download CV
+    </SocialPill>
+  </nav>
+</div>

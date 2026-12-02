@@ -1,0 +1,169 @@
+---
+// src/components/layout/ThemeToggle.astro
+import SunIcon from '@components/icons/SunIcon.astro'
+import MoonIcon from '@components/icons/MoonIcon.astro'
+import SystemIcon from '@components/icons/SystemIcon.astro'
+
+const THEMES = ['Light', 'Dark', 'System'] as const
+---
+
+<div class="relative ml-1 mr-1">
+  <button
+    id="theme-toggle-btn"
+    type="button"
+    class="flex transition appearance-none border-none hover:scale-125"
+    aria-label="Choose theme"
+    aria-haspopup="menu"
+    aria-expanded="false"
+    aria-controls="themes-menu"
+  >
+    <span class="sr-only">Choose the theme</span>
+    <SunIcon id="light" class="transition-all theme-toggle-icon size-5" />
+    <MoonIcon id="dark" class="absolute transition-all theme-toggle-icon size-5" style="scale: 0" />
+    <SystemIcon id="system" class="absolute transition-all theme-toggle-icon size-5" style="scale: 0" />
+  </button>
+
+  <div
+    id="themes-menu"
+    role="menu"
+    aria-label="Theme"
+    hidden
+    class="absolute text-sm top-8 right-0 p-1 min-w-[8rem] rounded-md border border-gray-100 bg-white/90 dark:bg-gray-900/90 dark:border-gray-500/20 shadow-[0_3px_10px_rgb(0,0,0,0.2)] backdrop-blur-md"
+  >
+    <ul role="none">
+      {
+        THEMES.map((theme) => (
+          <li role="none">
+            <button
+              type="button"
+              role="menuitemradio"
+              data-theme={theme.toLowerCase()}
+              aria-checked="false"
+              class="w-full px-2 py-1.5 text-left rounded-sm cursor-pointer hover:bg-neutral-400/40 dark:hover:bg-gray-500/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+            >
+              {theme}
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>
+
+<style>
+  #themes-menu:not([hidden]) {
+    display: block;
+    animation: scale-up-center 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  }
+
+  @keyframes scale-up-center {
+    from {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  type ThemePreference = 'light' | 'dark' | 'system'
+
+  const STORAGE_KEY = 'theme'
+  const media = window.matchMedia('(prefers-color-scheme: dark)')
+
+  function getPreference(): ThemePreference {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY)
+      if (stored === 'light' || stored === 'dark' || stored === 'system') return stored
+    } catch {
+      // Ignore blocked storage.
+    }
+    return 'system'
+  }
+
+  function applyTheme(preference: ThemePreference) {
+    const isDark = preference === 'dark' || (preference === 'system' && media.matches)
+
+    document.documentElement.classList.toggle('dark', isDark)
+    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light'
+
+    document.querySelectorAll<HTMLElement>('.theme-toggle-icon').forEach((icon) => {
+      icon.style.scale = icon.id === preference ? '1' : '0'
+    })
+
+    document.querySelectorAll<HTMLElement>('[data-theme]').forEach((option) => {
+      option.setAttribute('aria-checked', String(option.dataset.theme === preference))
+    })
+
+    document.getElementById('theme-toggle-btn')?.setAttribute('aria-expanded', 'false')
+  }
+
+  function closeMenu() {
+    const menu = document.getElementById('themes-menu')
+    const button = document.getElementById('theme-toggle-btn')
+    if (menu) menu.hidden = true
+    button?.setAttribute('aria-expanded', 'false')
+  }
+
+  function openMenu() {
+    const menu = document.getElementById('themes-menu')
+    const button = document.getElementById('theme-toggle-btn')
+    if (menu) menu.hidden = false
+    button?.setAttribute('aria-expanded', 'true')
+  }
+
+  // Sync the visible icon and checked option on first load. `astro:page-load`
+  // keeps them in sync after ClientRouter navigations.
+  applyTheme(getPreference())
+
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return
+    const target = event.target
+
+    const toggle = target.closest('#theme-toggle-btn')
+    const option = target.closest<HTMLElement>('[data-theme]')
+
+    if (toggle) {
+      event.stopPropagation()
+      const menu = document.getElementById('themes-menu')
+      if (menu?.hidden) {
+        openMenu()
+      } else {
+        closeMenu()
+      }
+      return
+    }
+
+    if (option) {
+      event.stopPropagation()
+      const theme = (option.dataset.theme ?? 'system') as ThemePreference
+      try {
+        localStorage.setItem(STORAGE_KEY, theme)
+      } catch {
+        // Ignore blocked storage.
+      }
+      applyTheme(theme)
+      closeMenu()
+      return
+    }
+
+    closeMenu()
+  })
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return
+    const menu = document.getElementById('themes-menu')
+    if (!menu || menu.hidden) return
+    closeMenu()
+    document.getElementById('theme-toggle-btn')?.focus()
+  })
+
+  media.addEventListener('change', () => {
+    if (getPreference() === 'system') applyTheme('system')
+  })
+
+  document.addEventListener('astro:page-load', () => applyTheme(getPreference()))
+</script>

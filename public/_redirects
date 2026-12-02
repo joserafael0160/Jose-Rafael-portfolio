@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects — https://developers.cloudflare.com/pages/configuration/redirects/
+/cv /assets/CV/CV-Jose_Rafael-en.pdf 302
+/cv.pdf /assets/CV/CV-Jose_Rafael-en.pdf 302

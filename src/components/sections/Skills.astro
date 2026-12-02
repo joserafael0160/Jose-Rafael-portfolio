@@ -1,0 +1,22 @@
+---
+// src/components/sections/Skills.astro
+import { SKILL_GROUPS } from '@data/skills'
+---
+
+<div>
+  {
+    SKILL_GROUPS.map(({ group, skills }) => (
+      <article class="mb-10 w-full">
+        <h3 class="mb-2 text-2xl font-bold text-gray-800 dark:text-gray-100">{group}</h3>
+        <div class="flex flex-wrap gap-3">
+          {skills.map((skill) => (
+            <div class="flex min-w-[120px] flex-1 flex-col rounded-lg bg-slate-100 p-3 ring-1 ring-gray-200 dark:bg-gray-900 dark:ring-gray-800">
+              <skill.logo class="size-20 self-center" />
+              <h4 class="text-center text-lg">{skill.name}</h4>
+            </div>
+          ))}
+        </div>
+      </article>
+    ))
+  }
+</div>

@@ -1,0 +1,7 @@
+dist
+.astro
+.wrangler
+node_modules
+bun.lock
+public/assets
+src/components/icons

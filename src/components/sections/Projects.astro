@@ -1,0 +1,158 @@
+---
+// src/components/sections/Projects.astro
+import { Image } from 'astro:assets'
+import LinkButton from '@components/ui/LinkButton.astro'
+import CodeIcon from '@components/icons/CodeIcon.astro'
+import GitHubIcon from '@components/icons/GitHubIcon.astro'
+import LinkIcon from '@components/icons/LinkIcon.astro'
+import { FEATURED_PROJECTS, OTHER_PROJECTS } from '@data/projects'
+---
+
+<div class="flex flex-col gap-y-20">
+  {
+    FEATURED_PROJECTS.map((project, index) => (
+      <article class="group flex flex-col gap-8 md:flex-row md:items-center md:gap-10">
+        <div class:list={['w-full md:w-1/2', index % 2 === 1 && 'md:order-2']}>
+          <div class="overflow-hidden rounded-2xl shadow-xl ring-1 ring-gray-200 transition duration-500 md:group-hover:-translate-y-1 md:group-hover:shadow-2xl dark:ring-gray-800">
+            <Image
+              src={project.image}
+              alt={project.altImage}
+              class="h-56 w-full object-cover object-top transition duration-500 sm:h-64 md:h-72 md:group-hover:scale-105"
+              loading="lazy"
+              decoding="async"
+              sizes="(min-width: 768px) 370px, 100vw"
+            />
+          </div>
+        </div>
+
+        <div class="w-full md:w-1/2">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-100">{project.title}</h3>
+            {project.private && (
+              <span class="rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-700 dark:bg-gray-800 dark:text-gray-300">
+                Private
+              </span>
+            )}
+          </div>
+          <p class="mt-1 text-sm font-medium text-brand-600 dark:text-brand-400">{project.period}</p>
+          <p class="mt-1 text-base font-semibold text-gray-700 dark:text-gray-300">{project.subtitle}</p>
+          <p class="mt-3 text-gray-700 dark:text-gray-400">{project.description}</p>
+
+          <ul class="mt-4 flex flex-wrap gap-2" aria-label={`${project.title} technologies`}>
+            {project.tags.map((tag) => (
+              <li class="flex items-center gap-1.5 rounded-full border border-gray-200 bg-white/70 px-2.5 py-1 text-xs font-medium text-gray-700 dark:border-gray-700 dark:bg-gray-900/70 dark:text-gray-300">
+                {tag.icon && <tag.icon class="size-4" />}
+                {tag.name}
+              </li>
+            ))}
+          </ul>
+
+          <footer class="mt-5 flex flex-wrap items-center gap-3">
+            {project.github ? (
+              <LinkButton
+                href={project.github}
+                title={`${project.title} project repository`}
+                ariaLabel={`${project.title} repository on GitHub`}
+              >
+                <GitHubIcon class="size-5" />
+                Code
+              </LinkButton>
+            ) : (
+              <span class="text-sm text-gray-600 dark:text-gray-400">Code available on request</span>
+            )}
+            {project.link && (
+              <LinkButton
+                href={project.link}
+                title={`${project.title} live demo`}
+                ariaLabel={`${project.title} live demo`}
+              >
+                <LinkIcon class="size-5" />
+                Live demo
+              </LinkButton>
+            )}
+          </footer>
+        </div>
+      </article>
+    ))
+  }
+</div>
+
+<section class="mt-24" aria-labelledby="more-projects">
+  <h3 id="more-projects" class="text-2xl font-bold text-gray-800 dark:text-gray-100">More projects</h3>
+  <p class="mt-2 max-w-2xl text-gray-700 dark:text-gray-400">
+    Smaller practice projects focused on React state management, API integration and clean UI patterns.
+  </p>
+
+  <div class="mt-6 grid gap-4 sm:grid-cols-2">
+    {
+      OTHER_PROJECTS.map((project) => (
+        <article class="group relative isolate flex min-h-[21rem] flex-col overflow-hidden rounded-2xl border border-gray-200/80 bg-gray-950 shadow-lg transition duration-300 hover:-translate-y-1 hover:border-brand-400/60 hover:shadow-2xl motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:border-white/10 dark:hover:border-brand-400/50">
+          {project.image ? (
+            <Image
+              src={project.image}
+              alt=""
+              class="absolute inset-0 -z-20 size-full object-cover object-top opacity-75 transition duration-700 group-hover:scale-105 group-hover:opacity-90 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              loading="lazy"
+              decoding="async"
+              sizes="(min-width: 640px) 50vw, 100vw"
+            />
+          ) : (
+            <div class="absolute inset-0 -z-20 overflow-hidden bg-gray-950">
+              <div class="absolute -top-16 -left-10 size-56 rounded-full bg-brand-500/30 blur-3xl" />
+              <div class="absolute -right-10 -bottom-20 size-64 rounded-full bg-brand-700/40 blur-3xl" />
+              <CodeIcon class="absolute -right-4 -bottom-8 size-44 text-white/10" />
+            </div>
+          )}
+
+          <div class="absolute inset-0 -z-10 bg-gradient-to-b from-gray-950/80 via-gray-950/40 to-gray-950/95" />
+          <div class="absolute inset-0 -z-10 bg-gradient-to-r from-gray-950/70 via-transparent to-transparent" />
+
+          <div class="flex flex-1 flex-col p-5">
+            <div>
+              <h4 class="text-lg font-bold text-white">{project.title}</h4>
+              <p class="mt-2 text-sm leading-6 text-gray-200/90">{project.description}</p>
+            </div>
+
+            <div class="mt-auto rounded-xl border border-white/10 bg-gray-950/60 p-3 backdrop-blur-md">
+              <ul class="flex flex-wrap gap-1.5" aria-label={`${project.title} technologies`}>
+                {project.tags.map((tag) => (
+                  <li class="flex items-center gap-1 rounded-full border border-white/10 bg-white/10 px-2 py-0.5 text-xs font-medium text-gray-100">
+                    {tag.icon && <tag.icon class="size-3.5" />}
+                    {tag.name}
+                  </li>
+                ))}
+              </ul>
+
+              <div class="mt-3 flex flex-wrap items-center gap-2 text-sm font-semibold">
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.title} repository on GitHub`}
+                    class="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-white ring-1 ring-white/20 transition hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950"
+                  >
+                    <GitHubIcon class="size-4" />
+                    Code
+                  </a>
+                )}
+                {project.link && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.title} live demo`}
+                    class="inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-3 py-1.5 text-white ring-1 ring-brand-300/40 transition hover:bg-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-200 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950"
+                  >
+                    <LinkIcon class="size-4" />
+                    Demo
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>

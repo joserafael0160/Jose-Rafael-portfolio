@@ -1,0 +1,100 @@
+---
+// src/components/layout/Header.astro
+import ThemeToggle from '@components/layout/ThemeToggle.astro'
+import { SITE } from '@data/site'
+
+const navItems = [
+  { title: 'Experience', url: '/#experience', section: 'experience' },
+  { title: 'Projects', url: '/#projects', section: 'projects' },
+  { title: 'Skills', url: '/#skills', section: 'skills' },
+  {
+    title: 'Contact',
+    url: `mailto:${SITE.email}`,
+    section: null
+  }
+]
+---
+
+<header class="fixed top-0 z-20 flex items-center justify-center w-full mx-auto mt-2">
+  <nav
+    class="flex items-center justify-center rounded-full bg-white/40 px-3 text-sm font-medium text-gray-600 ring-1 ring-black/5 backdrop-blur-sm dark:bg-gray-900/40 dark:text-gray-200 dark:ring-white/10"
+  >
+    {
+      navItems.map((link) => (
+        <a
+          class="relative block px-2 py-2 transition hover:text-brand-600 dark:hover:text-brand-400"
+          aria-label={link.title}
+          href={link.url}
+          title={link.title}
+          data-section={link.section ?? undefined}
+        >
+          {link.title}
+        </a>
+      ))
+    }
+    <ThemeToggle />
+  </nav>
+</header>
+
+<script>
+  let observer: IntersectionObserver | undefined
+
+  function setupActiveSection() {
+    observer?.disconnect()
+
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('main section[id]'))
+    const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('header nav a[data-section]'))
+
+    if (!sections.length || !links.length) return
+
+    const setActive = (id: string) => {
+      links.forEach((link) => {
+        const active = link.dataset.section === id
+        link.classList.toggle('text-brand-600', active)
+        link.classList.toggle('dark:text-brand-400', active)
+
+        if (active) {
+          link.setAttribute('aria-current', 'location')
+        } else {
+          link.removeAttribute('aria-current')
+        }
+      })
+    }
+
+    observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+
+        if (visible) setActive(visible.target.id)
+      },
+      {
+        root: null,
+        rootMargin: '-20% 0px -60% 0px',
+        threshold: [0, 0.25, 0.5, 1]
+      }
+    )
+
+    sections.forEach((section) => observer?.observe(section))
+  }
+
+  setupActiveSection()
+  document.addEventListener('astro:page-load', setupActiveSection)
+</script>
+
+<style>
+  nav {
+    animation: nav-shadow 1s linear both;
+    animation-timeline: scroll();
+    animation-range: 0 100px;
+  }
+
+  @keyframes nav-shadow {
+    to {
+      box-shadow:
+        0 10px 15px -3px rgb(0 0 0 / 0.12),
+        0 4px 6px -4px rgb(0 0 0 / 0.12);
+    }
+  }
+</style>

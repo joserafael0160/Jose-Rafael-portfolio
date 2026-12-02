@@ -1,0 +1,72 @@
+---
+// src/components/sections/Experience.astro
+import { COMPETITIVE_PROFILES, EDUCATION, EXPERIENCE } from '@data/cv'
+---
+
+<div class="space-y-12">
+  <ol class="relative ml-2 space-y-10 border-l border-gray-200 dark:border-gray-800">
+    {
+      EXPERIENCE.map((item) => (
+        <li class="relative pl-6">
+          <span
+            class="absolute -left-[5px] top-2 size-2.5 rounded-full bg-brand-500 ring-4 ring-gray-50 dark:ring-gray-950"
+            aria-hidden="true"
+          />
+          <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+            <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100">{item.role}</h3>
+            <span class="text-sm font-medium text-brand-600 dark:text-brand-400">{item.period}</span>
+          </div>
+          <p class="mt-1 text-sm text-gray-700 dark:text-gray-400">
+            {item.company}
+            {item.team ? ` · ${item.team}` : ''} — {item.location}
+          </p>
+          <ul class="mt-3 list-disc space-y-2 pl-5 text-gray-700 marker:text-brand-500 dark:text-gray-400">
+            {item.bullets.map((bullet) => (
+              <li>{bullet}</li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="grid gap-6 md:grid-cols-2">
+    <article
+      class="rounded-2xl bg-white/60 p-6 ring-1 ring-gray-200 backdrop-blur dark:bg-gray-900/60 dark:ring-gray-800"
+    >
+      <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100">Education</h3>
+      <p class="mt-3 font-semibold text-gray-800 dark:text-gray-100">{EDUCATION.school}</p>
+      <p class="text-sm text-gray-700 dark:text-gray-400">
+        {EDUCATION.degree} · {EDUCATION.status} · {EDUCATION.location}
+      </p>
+      <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-gray-700 marker:text-brand-500 dark:text-gray-400">
+        {EDUCATION.highlights.map((highlight) => <li>{highlight}</li>)}
+      </ul>
+    </article>
+
+    <article
+      class="rounded-2xl bg-white/60 p-6 ring-1 ring-gray-200 backdrop-blur dark:bg-gray-900/60 dark:ring-gray-800"
+    >
+      <h3 class="text-xl font-bold text-gray-800 dark:text-gray-100">Competitive Programming</h3>
+      <p class="mt-3 text-sm text-gray-700 dark:text-gray-400">
+        Problems and solutions documented in public repositories, with reasoning alongside the code.
+      </p>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {
+          COMPETITIVE_PROFILES.map((profile) => (
+            <li>
+              <a
+                href={profile.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex rounded-full border border-gray-300 px-3 py-1 text-sm font-medium text-gray-800 transition hover:border-brand-500 hover:text-brand-600 dark:border-gray-700 dark:text-gray-200 dark:hover:border-brand-400 dark:hover:text-brand-400"
+              >
+                {profile.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </article>
+  </div>
+</div>

@@ -1,0 +1,42 @@
+---
+// src/components/layout/Footer.astro
+import { SITE, SOCIALS } from '@data/site'
+
+const currentYear = new Date().getFullYear()
+---
+
+<footer class="mx-auto mt-16 mb-10 w-full max-w-3xl px-4">
+  <div class="w-full rounded-lg py-4 md:flex md:items-center md:justify-between md:gap-6">
+    <div class="space-y-1">
+      <p class="text-sm text-zinc-800/90 dark:text-zinc-200/90">
+        © {currentYear}
+        <a href={SITE.url} class="hover:underline" title="José Rafael">{SITE.shortName}</a>. All rights reserved.
+      </p>
+      <p class="text-xs text-zinc-700/80 dark:text-zinc-300/80">
+        Built with <a href="https://astro.build" class="hover:underline">Astro</a> and <a
+          href="https://tailwindcss.com"
+          class="hover:underline">Tailwind CSS</a
+        >. Deployed on <a href="https://www.cloudflare.com" class="hover:underline">Cloudflare</a>.
+      </p>
+    </div>
+    <ul class="flex flex-wrap items-center gap-x-4 gap-y-2 mt-3 text-sm font-medium dark:text-white/90 sm:mt-0">
+      <li>
+        <a href={SOCIALS.github} class="hover:underline" rel="noopener noreferrer" target="_blank">GitHub</a>
+      </li>
+      <li>
+        <a href={SOCIALS.linkedin} class="hover:underline" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+      </li>
+      <li>
+        <a
+          href={`mailto:${SITE.email}`}
+          class="hover:underline"
+          title="Contact José Rafael by email"
+          aria-label="Contact José Rafael by email">Contact</a
+        >
+      </li>
+      <li>
+        <a href={SITE.cv} class="hover:underline" download>CV</a>
+      </li>
+    </ul>
+  </div>
+</footer>

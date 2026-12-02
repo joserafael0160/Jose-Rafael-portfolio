@@ -1,176 +1,242 @@
 <a id="top"></a>
 
-<h1 align="center"><img src="./public/assets/favicons/android-icon-144x144.png" width="30"> José Rafael's portfolio</h1>
-
+<h1 align="center"><img src="./public/favicon.svg" width="32" alt="JR logo"> José Rafael's portfolio</h1>
 
 <p align="center">
-  <a href="#">
-    <img src="https://img.shields.io/badge/made%20with-love-E760A4.svg" alt="Made with love">
+  <a href="https://jose-rafael.pages.dev">
+    <img src="https://img.shields.io/badge/live-jose--rafael.pages.dev-6c63ff?style=flat-square" alt="Live site">
   </a>
-  <a href="https://opensource.org/licenses/MIT" target="_blank">
-    <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License">
+  <img src="https://img.shields.io/badge/Astro-7-FF5D01?logo=astro&logoColor=white&style=flat-square" alt="Astro 7">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white&style=flat-square" alt="Tailwind CSS 4">
+  <img src="https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white&style=flat-square" alt="TypeScript 6">
+  <img src="https://img.shields.io/badge/Bun-1.4-000000?logo=bun&logoColor=white&style=flat-square" alt="Bun 1.4">
+  <img src="https://img.shields.io/badge/Cloudflare_Pages-deployed-F38020?logo=cloudflare&logoColor=white&style=flat-square" alt="Deployed on Cloudflare Pages">
+  <a href="https://opensource.org/licenses/MIT">
+    <img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT License">
   </a>
 </p>
 
 <div align="center">
-    <a href="#-about" target="_blank">
-        About
-    </a>
+    <a href="#-about">About</a>
     <span>&nbsp;✦&nbsp;</span>
-    <a href="#-preview" target="_blank">
-        Preview
-    </a>
+    <a href="#-preview">Preview</a>
     <span>&nbsp;✦&nbsp;</span>
-    <a href="#-features" target="_blank">
-        Features
-    </a>
+    <a href="#-features">Features</a>
     <span>&nbsp;✦&nbsp;</span>
-    <a href="#-stack" target="_blank">
-        Stack
-    </a>
+    <a href="#-stack">Stack</a>
     <span>&nbsp;✦&nbsp;</span>
-    <a href="#-getting-starter" target="_blank">
-        Getting Started
-    </a>
+    <a href="#-getting-started">Getting Started</a>
     <span>&nbsp;✦&nbsp;</span>
-    <a href="#-commands" target="_blank">
-        Commands
-    </a>
+    <a href="#-commands">Commands</a>
     <span>&nbsp;✦&nbsp;</span>
-    <a href="#-contributions" target="_blank">
-        Contributions
-    </a>
+    <a href="#-deployment">Deployment</a>
     <span>&nbsp;✦&nbsp;</span>
-    <a href="#-license" target="_blank">
-        License
-    </a>
-    <span>&nbsp;✦&nbsp;</span>
-    <a href="#-support" target="_blank">
-        Support
-    </a>
+    <a href="#-license">License</a>
 </div>
 <br>
 
->If you want to read this readme in **Spanish**
->- [**Spanish README**](https://github.com/joserafael0160/Jose-Rafael-portfolio/blob/main/README.es.md)
+> Read this README in **Spanish**: [**README.es.md**](./README.es.md)
 
-## 📜 About 
-My personal portfolio, a website where my skills and achievements as a web developer are showcased. Here you will also find a variety of projects that I have created. My portfolio is optimized for all devices, ensuring a smooth user experience on both computers and mobiles. 💜
+## 📜 About
 
-<p align="right">(<a href="#top" >Go Back To Top 🔝</a>)</p>
+My personal portfolio: a fast, accessible website where I present my experience, projects and technical stack as a **Full-Stack Developer**, **Competitive Programmer** and **Computer Science student** at MATCOM, University of Havana.
+
+The content mirrors my CV and profile README, with a focus on the projects I am actually building: **NexusTrace**, **Instinct of the Lamb**, **S-MIPS**, **Il Gusto Giusto**, **Anime Maze** and a selection of smaller practice projects.
+
+<p align="right">(<a href="#top">Back to top 🔝</a>)</p>
 
 ## 👀 Preview
-<h4>In a PC (1920x1080)</h4>
-<img src="./src/assets/images/webp/portfolio-PC.webp" alt="Project screenshot with a resolution of 1920x1080">
 
-<h4>In a iPhone SE (375x667)</h4>
-<img src="./src/assets/images/webp/portfolio-iPhone-SE.webp" alt="Project screenshot with a resolution of 375x667" width="200">
+<h4>Desktop (1920×1080)</h4>
+<img src="./src/assets/images/webp/portfolio-PC.webp" alt="Portfolio on desktop at 1920×1080">
 
-<p align="right">(<a href="#top">Go Back To Top 🔝</a>)</p>
+<h4>Mobile (375×667)</h4>
+<img src="./src/assets/images/webp/portfolio-iPhone-SE.webp" alt="Portfolio on iPhone SE at 375×667" width="200">
 
+<p align="right">(<a href="#top">Back to top 🔝</a>)</p>
 
 ## 💬 Features
-- **Favicon Support**: Support for a wide range of favicon sizes has been added, ensuring that the site’s icon displays correctly on all devices and platforms.
-- **Open Graph and Twitter Tags**: Open Graph and Twitter meta tags have been included, which optimize the preview of the website on social platforms like Facebook and Twitter.
-- **Cross-Browser Compatibility**: The web page uses the `X-UA-Compatible` meta tag, which helps ensure compatibility with multiple browsers, especially older versions of Internet Explorer.
-- **Theme Switching**: The web page allows users to switch between light and dark themes, enhancing the user experience.
-  
-<p align="right">(<a href="#top">Go Back To Top 🔝</a>)</p>
 
-  
+- **Static-first Astro 7**: zero JavaScript by default, with only the small scripts needed for the theme menu and scroll-spy navigation.
+- **Tailwind CSS 4 (CSS-first)**: design tokens declared with `@theme` in `src/styles/global.css`; no legacy `tailwind.config.js`.
+- **Strict TypeScript 6**: typed components, data and configuration.
+- **Content aligned with the CV**: experience, education, competitive programming profiles, featured projects and skills live in versioned data files.
+- **SEO ready**: canonical URL, Open Graph and Twitter/X cards with a generated 1200×630 image, `Person` JSON-LD, sitemap and `robots.txt`.
+- **PWA metadata**: SVG favicon, `site.webmanifest`, 192/512 px icons and light/dark theme colors.
+- **Accessible theme switching**: light, dark and system modes, persisted in `localStorage`, with no flash of the wrong theme and a keyboard-friendly menu.
+- **Client-side navigation**: Astro's `ClientRouter` for smooth page transitions.
+- **Accessibility**: skip link, visible focus rings, `aria-current` on the active section, `prefers-reduced-motion` support and semantic landmarks.
+- **Performance**: Astro image optimization, eager/lazy loading strategy, self-hosted variable fonts and immutable caching for hashed assets.
+- **Cloudflare Pages**: security headers (CSP, HSTS, `nosniff`, frame protection), cache rules and CV redirects in `public/_headers` and `public/_redirects`.
+
+<p align="right">(<a href="#top">Back to top 🔝</a>)</p>
+
 ## 🧰 Stack
-- [**Astro**](https://astro.build/) - It’s a modern and fast static site generator. It allows you to write modern HTML and render it to static HTML at build time.
-- [**TypeScript**](https://www.typescriptlang.org/) - It’s a superset of JavaScript that adds static typing and other features to the language. It helps you write safer and more understandable code.
-- [**Tailwind CSS**](https://tailwindcss.com/) - It’s a utility-first CSS framework that allows you to build custom designs quickly.
-- [**ESLint**](https://eslint.org/) - It’s an open-source tool that helps you find and fix problems with your JavaScript code.
 
-<p align="right">(<a href="#top">Go Back To Top 🔝</a>)</p>
+| Layer            | Technology                                                                     |
+| ---------------- | ------------------------------------------------------------------------------ |
+| Framework        | [Astro 7](https://astro.build) (static output)                                 |
+| Styling          | [Tailwind CSS 4](https://tailwindcss.com) + `@tailwindcss/vite`                |
+| Language         | [TypeScript 6](https://www.typescriptlang.org) (strict)                        |
+| Runtime / PM     | [Bun 1.4](https://bun.sh)                                                      |
+| Fonts            | [Inter Variable](https://fontsource.org/fonts/inter) + JetBrains Mono Variable |
+| Linting          | ESLint 10, `typescript-eslint`, `eslint-plugin-astro`                          |
+| Formatting       | Prettier 3 + `prettier-plugin-astro`                                           |
+| SEO              | `@astrojs/sitemap`, Open Graph, Twitter/X, JSON-LD                             |
+| Deployment       | [Cloudflare Pages](https://pages.cloudflare.com) + Wrangler                    |
+| Package lockfile | `bun.lock`                                                                     |
 
+<p align="right">(<a href="#top">Back to top 🔝</a>)</p>
 
-## 🚀 Getting Starter
-1. **Fork** or clone this repository
+## 🚀 Getting Started
+
+### Prerequisites
+
+- **Node.js** `>= 22.23.4` (required by Astro 7)
+- **Bun** `>= 1.4.5` (recommended runtime and package manager)
 
 ```bash
-git clone git@github.com:joserafael0160/Jose-Rafael-portfolio.git
+node --version
+bun --version
 ```
 
-2. Install the dependencies: 
+### Install and run
 
-- I used [**bun**](https://bun.sh) to install and manage the dependencies.
-  
 ```bash
-# Install bun for MacOS, WSL & Linux:
-curl -fsSL https://bun.sh/install | bash
-
-# Install bun for Windows:
-powershell -c "iwr bun.sh/install.ps1|iex"
-
-# Install with bun:
+git clone https://github.com/joserafael0160/Jose-Rafael-portfolio.git
+cd Jose-Rafael-portfolio
 bun install
-```
-
-- or you can use [**pnpm**](https://pnpm.io):
-
-```bash
-# Install pnpm globally if you don't have it:
-npm install -g pnpm
-
-# Install dependencies:
-pnpm install
-```
-
-1. Run the development server:
-
-```bash
-# Run with bun:
 bun run dev
-
-# Run with pnpm:
-pnpm run dev
 ```
 
-<p align="right">(<a href="#top">Go Back To Top 🔝</a>)</p>
+The dev server starts at <http://localhost:4321>.
 
+The project uses the Bun lockfile. If you prefer npm, run `npm install`, but `bun install` is the supported path.
+
+<p align="right">(<a href="#top">Back to top 🔝</a>)</p>
 
 ## 🧞 Commands
-|      | Command   | Action                                        |
-| :--- | :-------- | :-------------------------------------------- |
-| ⚙️    | `dev`     | Starts local dev server.                      |
-| ⚙️    | `build`   | Build your production site to `./dist/`.      |
-| ⚙️    | `preview` | Preview your build locally, before deploying. |
 
-<p align="right">(<a href="#top">Go Back To Top 🔝</a>)</p>
+All commands are run from the project root:
 
+| Command                | Action                                             |
+| ---------------------- | -------------------------------------------------- |
+| `bun run dev`          | Start the dev server at `localhost:4321`           |
+| `bun run build`        | Validate icons, type-check and build to `./dist/`  |
+| `bun run preview`      | Preview the production build locally               |
+| `bun run check`        | Validate icons and run `astro check`               |
+| `bun run check:icons`  | Verify the Astro icon component contract           |
+| `bun run lint`         | Lint the project with ESLint                       |
+| `bun run lint:fix`     | Lint and auto-fix                                  |
+| `bun run format`       | Format with Prettier                               |
+| `bun run format:check` | Check formatting without writing                   |
+| `bun run deploy`       | Build and deploy to Cloudflare Pages with Wrangler |
+| `bun run clean`        | Remove `dist/` and `.astro/`                       |
+
+<p align="right">(<a href="#top">Back to top 🔝</a>)</p>
+
+## 📁 Project Structure
+
+```text
+.
+├── public/                  # Static files copied as-is
+│   ├── assets/              # CV, favicons, OG image
+│   ├── .well-known/         # security.txt
+│   ├── _headers             # Cloudflare Pages security/cache headers
+│   ├── _redirects           # Cloudflare Pages redirects
+│   ├── favicon.svg
+│   ├── robots.txt
+│   └── site.webmanifest
+├── scripts/
+│   └── check-icons.mjs      # Validates the icon component contract
+├── src/
+│   ├── assets/images/       # Project screenshots and portrait
+│   ├── components/
+│   │   ├── icons/           # Astro SVG icon components
+│   │   ├── layout/          # Header, Footer and ThemeToggle
+│   │   ├── sections/        # Hero, Experience, Projects and Skills
+│   │   └── ui/              # Badge, LinkButton, SectionContainer, SocialPill
+│   ├── data/
+│   │   ├── cv.ts            # Experience, education and competitive profiles
+│   │   ├── projects.ts      # Featured/secondary projects and tag icons
+│   │   ├── site.ts          # Site metadata and social links
+│   │   └── skills.ts        # Skill groups and icons
+│   ├── layouts/Layout.astro # SEO, JSON-LD, PWA and theme bootstrap
+│   ├── pages/index.astro    # Single-page composition
+│   └── styles/global.css    # Tailwind 4 theme, fonts and base styles
+├── astro.config.mjs
+├── eslint.config.js
+├── .prettierrc.json
+└── package.json
+```
+
+<p align="right">(<a href="#top">Back to top 🔝</a>)</p>
+
+## ☁️ Deployment
+
+The site is deployed on **Cloudflare Pages** at <https://jose-rafael.pages.dev>.
+
+### Cloudflare Pages (Git integration)
+
+| Setting          | Value                                  |
+| ---------------- | -------------------------------------- |
+| Framework        | Astro                                  |
+| Build command    | `bun run build`                        |
+| Output directory | `dist`                                 |
+| Node version     | `24` (or `22.23.4`) via `NODE_VERSION` |
+| Bun version      | `1.4.5` (optional `BUN_VERSION`)       |
+
+Every push to the production branch triggers a new build. `public/_headers` and `public/_redirects` are copied into `dist/` and applied by Cloudflare Pages automatically.
+
+### Manual deploy
+
+```bash
+bunx wrangler login   # once
+bun run deploy
+```
+
+The `deploy` script runs:
+
+```bash
+bun run build
+bunx wrangler pages deploy dist --project-name jose-rafael
+```
+
+<p align="right">(<a href="#top">Back to top 🔝</a>)</p>
+
+## ✍️ Content Maintenance
+
+- **Site metadata and social links**: `src/data/site.ts`
+- **Experience, education and competitive profiles**: `src/data/cv.ts`
+- **Featured and secondary projects**: `src/data/projects.ts`
+- **Skills**: `src/data/skills.ts`
+- **Icon components**: `src/components/icons/` (run `bun run check:icons` after adding one)
+- **Icon accessibility**: icons are decorative by default; pass `aria-hidden={false}` with `role="img"` and `aria-label` if an icon conveys standalone meaning
+- **SEO / PWA**: `src/layouts/Layout.astro` and `public/site.webmanifest`
+- **CV PDF**: `public/assets/CV/CV-Jose_Rafael-en.pdf`
+
+Keep these files in sync with the CV and the profile README when either changes.
+
+<p align="right">(<a href="#top">Back to top 🔝</a>)</p>
 
 ## 🤝 Contributions
 
-Contributions are always welcome! Whether you’re reporting bugs, requesting new features, or improving existing functionalities, your help is **greatly appreciated**.
+This is a personal portfolio, so feature requests are not the main focus. Bug reports, accessibility issues and suggestions are welcome:
 
-If you have any suggestions that could improve the project, please make a [_fork_](https://github.com/joserafael0160/Jose-Rafael-portfolio/fork) of the repository and create a [_pull request_](https://github.com/joserafael0160/Jose-Rafael-portfolio/pulls). You can also simply open an [_issue_](https://github.com/joserafael0160/Jose-Rafael-portfolio/issues) with the “enhancement” label.
+1. Open an issue describing the problem.
+2. Fork the repository and create a branch.
+3. Submit a pull request with a focused change.
 
-Here is a quick guide:
+<p align="right">(<a href="#top">Back to top 🔝</a>)</p>
 
-1. Make a [_fork_](https://github.com/joserafael0160/Jose-Rafael-portfolio/fork) of the Project
-2. Clone your [_fork_](https://github.com/joserafael0160/Jose-Rafael-portfolio/fork) (`git clone <URL of the fork>`)
-3. Add the original repository as remote (`git remote add upstream <URL of the original repository>`)
-4. Create your Feature Branch (`git switch -c feature/NewFeature`)
-5. Make your Changes (`git commit -m 'Add: some NewFeature'`)
-6. Push to the Branch (`git push origin feature/NewFeature`)
-7. Open a [_pull request_](https://github.com/joserafael0160/Jose-Rafael-portfolio/pulls)
+## 📄 License
 
-<p align="right">(<a href="#top">Go Back To Top 🔝</a>)</p>
+Distributed under the **MIT License**. See [`LICENSE`](./LICENSE) for details.
 
-## 🔑 License
-[MIT](https://github.com/joserafael0160/Jose-Rafael-portfolio/blob/main/LICENSE)
+<p align="right">(<a href="#top">Back to top 🔝</a>)</p>
 
-<p align="right">(<a href="#top">Go Back To Top 🔝</a>)</p>
+## 💜 Support
 
-## 🙏 Support
-Don't forget to leave a star ⭐️
+If you found this project useful or inspiring, consider giving it a ⭐ on GitHub. You can also reach me at [joserafaelperezrivero113@gmail.com](mailto:joserafaelperezrivero113@gmail.com) or connect on [LinkedIn](https://www.linkedin.com/in/joserafael016/).
 
-<p align="right">(<a href="#top">Go Back To Top 🔝</a>)</p>
-<br>
-<hr>
-<p align="center">✌️</p>
-<p align="center">
-<sub><sup>A project created by <a href="https://github.com/joserafael0160">@joserafael0160</a></sup></sub>
+<p align="right">(<a href="#top">Back to top 🔝</a>)</p>
